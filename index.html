@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CLOSERS ONLINE – High-Octane Urban Fantasy MMO</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-bright": "#3b3743",
+        "inverse-surface": "#e7e0f0",
+        "on-error": "#690005",
+        "on-surface": "#e7e0f0",
+        "surface-container-lowest": "#0f0d17",
+        "surface-container-highest": "#36333f",
+        "primary-fixed": "#e8ddff",
+        "surface-container": "#211e29",
+        "inverse-primary": "#6a25f9",
+        "outline": "#948da2",
+        "secondary-container": "#41495f",
+        "surface-container-low": "#1d1a25",
+        "surface-container-high": "#2b2834",
+        "primary-container": "#6c28fb",
+        "critical-pink": "#FF007A",
+        "outline-variant": "#494456",
+        "on-surface-variant": "#cbc3d9",
+        "surface-dim": "#14121c",
+        "primary-fixed-dim": "#cebdff",
+        "secondary-fixed-dim": "#bec6e1",
+        "primary": "#cebdff",
+        "tertiary": "#00dbe9",
+        "surface-variant": "#36333f",
+        "background": "#14121c",
+        "metallic-silver": "#E5E5E5",
+        "error-container": "#93000a",
+        "on-tertiary": "#00363a",
+        "tertiary-container": "#006b72",
+        "on-tertiary-container": "#3df1ff",
+        "secondary": "#bec6e1",
+        "signal-yellow": "#F9C306",
+        "on-primary": "#380094",
+        "on-secondary": "#283045",
+        "tertiary-fixed": "#7df4ff",
+        "secondary-fixed": "#dae2fe",
+        "surface": "#14121c",
+        "surface-tint": "#cebdff",
+        "on-primary-fixed": "#21005e",
+        "inverse-on-surface": "#322f3a",
+        "error": "#ffb4ab",
+        "plasma-blue": "#64B5F6",
+        "on-background": "#e7e0f0",
+        "on-primary-container": "#e1d5ff",
+        "void-black": "#0A0A0F",
+        "on-secondary-container": "#b0b8d2",
+      },
+      fontFamily: {
+        "display-xl": ["Sora"],
+        "label-data": ["JetBrains Mono"],
+        "label-caps": ["JetBrains Mono"],
+        "body-lg": ["Hanken Grotesk"],
+        "headline-md": ["Sora"],
+        "body-md": ["Hanken Grotesk"],
+        "headline-lg": ["Sora"],
+      },
+      fontSize: {
+        "display-xl": ["72px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "800" }],
+        "label-data": ["14px", { lineHeight: "1.4", fontWeight: "500" }],
+        "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.15em", fontWeight: "700" }],
+        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+        "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+      },
+      spacing: {
+        "margin-mobile": "20px",
+        "gutter": "16px",
+        "margin-desktop": "48px",
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+
+  .tech-notch {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .tech-notch-sm {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer-bg {
+    background: linear-gradient(120deg, rgba(108,40,251,0.8) 0%, rgba(206,189,255,1) 40%, rgba(0,219,233,0.9) 60%, rgba(108,40,251,0.8) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 15px rgba(108,40,251,0.5); }
+    50% { opacity: 0.85; box-shadow: 0 0 30px rgba(206,189,255,0.8); }
+  }
+  .glow-box { animation: pulseGlow 3s ease-in-out infinite; }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-up { animation: fadeInUp 0.6s ease forwards; }
+  .fade-in-up-d1 { animation: fadeInUp 0.6s 0.1s ease forwards; opacity: 0; }
+  .fade-in-up-d2 { animation: fadeInUp 0.6s 0.2s ease forwards; opacity: 0; }
+  .fade-in-up-d3 { animation: fadeInUp 0.6s 0.3s ease forwards; opacity: 0; }
+  .fade-in-up-d4 { animation: fadeInUp 0.6s 0.4s ease forwards; opacity: 0; }
+
+  .tech-grid-bg {
+    background-color: #0A0A0F;
+    background-image:
+      linear-gradient(to right, rgba(206,189,255,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(206,189,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+
+  /* Page visibility */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Mobile menu */
+  #mobile-menu { transition: max-height 0.3s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+  #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+  /* Input styles */
+  .input-field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(229,229,229,0.3);
+    color: #e7e0f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 10px 4px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { border-color: #00dbe9; }
+  .input-field::placeholder { color: rgba(203,195,217,0.4); }
+
+  .input-box {
+    width: 100%;
+    background: rgba(33,30,41,0.8);
+    border: 1px solid rgba(73,68,86,0.5);
+    color: #e7e0f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-box:focus { border-color: #cebdff; }
+  .input-box::placeholder { color: rgba(203,195,217,0.4); }
+
+  /* Download bar animation */
+  @keyframes loadBar {
+    from { width: 0%; }
+  }
+  .load-bar { animation: loadBar 1.5s ease forwards; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0A0A0F; }
+  ::-webkit-scrollbar-thumb { background: #494456; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #cebdff; }
+
+  /* Responsive text */
+  @media (max-width: 640px) {
+    .text-display-xl { font-size: 40px !important; }
+    .text-headline-lg { font-size: 28px !important; }
+  }
+
+  select.input-box option { background: #211e29; }
+
+  /* Glitch effect for logo */
+  @keyframes glitch {
+    0%, 90%, 100% { clip-path: none; transform: none; }
+    92% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); transform: translateX(-3px); }
+    94% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translateX(3px); }
+    96% { clip-path: none; transform: none; }
+  }
+  .logo-glitch { position: relative; }
+  .logo-glitch::after {
+    content: attr(data-text);
+    position: absolute; left: 0; top: 0;
+    color: #00dbe9;
+    animation: glitch 5s infinite;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden">
+
+<!-- ═══════════════════════════════════════
+     NAVBAR (Fixed, shared across pages)
+════════════════════════════════════════ -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-void-black/95 backdrop-blur-md border-b border-primary/20 shadow-[0_4px_30px_rgba(0,0,0,0.8)]">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-12 py-4 flex justify-between items-center">
+    <!-- Logo -->
+    <button onclick="navigate('home')" class="logo-glitch font-display-xl text-headline-md tracking-tighter italic text-primary uppercase select-none" data-text="CLOSERS">CLOSERS</button>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex gap-6 items-center">
+      <a onclick="navigate('home')" class="nav-link font-label-caps text-label-caps uppercase pb-1 cursor-pointer transition-all duration-200" data-page="home">Home</a>
+      <a onclick="navigate('news')" class="nav-link font-label-caps text-label-caps uppercase pb-1 cursor-pointer transition-all duration-200" data-page="news">News</a>
+      <a onclick="navigate('about')" class="nav-link font-label-caps text-label-caps uppercase pb-1 cursor-pointer transition-all duration-200" data-page="about">About Us</a>
+      <a onclick="navigate('contact')" class="nav-link font-label-caps text-label-caps uppercase pb-1 cursor-pointer transition-all duration-200" data-page="contact">Contact</a>
+      <a onclick="navigate('download')" class="nav-link font-label-caps text-label-caps uppercase pb-1 cursor-pointer transition-all duration-200" data-page="download">Game Download</a>
+    </div>
+
+    <!-- Auth Buttons -->
+    <div class="hidden md:flex items-center gap-3">
+      <button onclick="navigate('signin')" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase px-4 py-2 border border-outline-variant hover:border-primary/50">Sign In</button>
+      <button onclick="navigate('signup')" class="font-label-caps text-label-caps shimmer-bg text-void-black uppercase px-6 py-3 font-bold tech-notch-sm glow-box">Sign Up</button>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="hamburger" onclick="toggleMenu()" class="md:hidden text-on-surface p-2">
+      <span class="material-symbols-outlined text-[28px]" id="hamburger-icon">menu</span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-void-black/98 border-t border-outline-variant/30">
+    <div class="flex flex-col px-5 py-4 gap-3">
+      <a onclick="navigate('home');toggleMenu()" class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary uppercase py-2 cursor-pointer border-b border-outline-variant/20" data-page="home">Home</a>
+      <a onclick="navigate('news');toggleMenu()" class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary uppercase py-2 cursor-pointer border-b border-outline-variant/20" data-page="news">News</a>
+      <a onclick="navigate('about');toggleMenu()" class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary uppercase py-2 cursor-pointer border-b border-outline-variant/20" data-page="about">About Us</a>
+      <a onclick="navigate('contact');toggleMenu()" class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary uppercase py-2 cursor-pointer border-b border-outline-variant/20" data-page="contact">Contact</a>
+      <a onclick="navigate('download');toggleMenu()" class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary uppercase py-2 cursor-pointer border-b border-outline-variant/20" data-page="download">Game Download</a>
+      <div class="flex gap-3 pt-2">
+        <button onclick="navigate('signin');toggleMenu()" class="flex-1 font-label-caps text-label-caps text-on-surface-variant border border-outline-variant py-2 uppercase text-center">Sign In</button>
+        <button onclick="navigate('signup');toggleMenu()" class="flex-1 font-label-caps text-label-caps shimmer-bg text-void-black uppercase py-2 font-bold text-center">Sign Up</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════ -->
+<div id="page-home" class="page active pt-[72px]">
+
+  <!-- Hero -->
+  <header class="relative w-full min-h-[88vh] flex items-center justify-center overflow-hidden border-b border-outline-variant/20">
+    <div class="absolute inset-0 z-0">
+      <img alt="CLOSERS Hero" class="w-full h-full object-cover opacity-50"
+        src="https://image.closersonline.com/public/upload/files/230524_all_update_%EC%9B%90%EB%B3%B8-f3104.png"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent"></div>
+    </div>
+    <!-- Scanline overlay -->
+    <div class="absolute inset-0 opacity-5 pointer-events-none" style="background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(206,189,255,0.3) 2px, rgba(206,189,255,0.3) 3px);"></div>
+
+    <div class="relative z-10 px-5 md:px-12 max-w-[1440px] mx-auto w-full py-24">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container border border-tertiary/30 mb-6 fade-in-up">
+          <span class="w-2 h-2 rounded-full bg-tertiary" style="animation: pulseGlow 1.5s infinite;"></span>
+          <span class="font-label-caps text-label-caps text-tertiary uppercase">Server Online — 42,819 Agents Active</span>
+        </div>
+        <h1 class="font-display-xl text-display-xl text-on-surface tracking-tighter uppercase leading-[1.05] mb-6 fade-in-up-d1 drop-shadow-[0_0_30px_rgba(108,40,251,0.6)]">
+          Awaken<br>Your <span class="text-tertiary">Phase</span><br>Power
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8 fade-in-up-d2">
+          Join the ultimate urban-fantasy action MMO. Defend New Seoul from extra-dimensional threats with high-speed combat and devastating anime-style combos.
+        </p>
+        <div class="flex flex-wrap gap-4 fade-in-up-d3">
+          <button onclick="navigate('download')" class="font-label-caps text-label-caps shimmer-bg text-void-black uppercase px-8 py-4 font-bold tech-notch glow-box hover:scale-105 transition-transform duration-200 text-[13px] tracking-widest">
+            Play Now — Free
+          </button>
+          <button onclick="navigate('about')" class="font-label-caps text-label-caps text-tertiary border border-tertiary/50 uppercase px-6 py-4 hover:bg-tertiary/10 transition-colors text-[13px] tracking-widest">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat bar bottom -->
+    <div class="absolute bottom-0 left-0 right-0 border-t border-outline-variant/20 bg-void-black/60 backdrop-blur-sm z-10">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-12 py-3 flex flex-wrap gap-6 justify-center md:justify-start">
+        <div class="flex items-center gap-2"><span class="font-label-data text-label-data text-signal-yellow">22</span><span class="font-label-caps text-label-caps text-on-surface-variant/60 text-[10px]">Playable Agents</span></div>
+        <div class="w-px bg-outline-variant/30 self-stretch hidden md:block"></div>
+        <div class="flex items-center gap-2"><span class="font-label-data text-label-data text-primary">200+</span><span class="font-label-caps text-label-caps text-on-surface-variant/60 text-[10px]">Dungeons</span></div>
+        <div class="w-px bg-outline-variant/30 self-stretch hidden md:block"></div>
+        <div class="flex items-center gap-2"><span class="font-label-data text-label-data text-tertiary">PvP</span><span class="font-label-caps text-label-caps text-on-surface-variant/60 text-[10px]">Arena Mode</span></div>
+        <div class="w-px bg-outline-variant/30 self-stretch hidden md:block"></div>
+        <div class="flex items-center gap-2"><span class="font-label-data text-label-data text-critical-pink">FREE</span><span class="font-label-caps text-label-caps text-on-surface-variant/60 text-[10px]">To Play</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Elite Agents -->
+  <section class="py-20 px-5 md:px-12 bg-surface-container-lowest relative">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex items-center gap-4 mb-12">
+        <div class="w-12 h-1 bg-tertiary shadow-[0_0_10px_rgba(0,219,233,0.8)]"></div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">Elite Agents</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1 -->
+        <div class="relative group overflow-hidden tech-notch bg-surface-container border border-outline-variant/30 h-[420px] hover:border-tertiary/60 transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,219,233,0.15)]">
+          <img alt="Agent Seha" class="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+            src="https://lh3.googleusercontent.com/aida/ADBb0uiCA8htw5-Qhh8a1CIRDxhAFEvkoW6klRR3mfu3YgzfbYTUwyYmDbZP57VAGVDqJitBzizJ3QBvCgZQJUa7O1wkr9PhuPRBHfnqDfGXcPkEyrM-GNeHWRppR1T4Mpnyvm8lbcJ3XmcPpFNTxIPPwnks51kC1C62fXxuQohI-NEde_oEZQs76LHfW3LVHCpfBj925UI8ErUMjbdj95-2VqX2sDHmbRuP3vPznJ2A69knVlgTNw9mpa2EuUM"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black via-void-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-5 w-full">
+            <div class="font-label-caps text-label-caps text-tertiary mb-1 text-[10px]">STRIKER CLASS</div>
+            <h3 class="font-headline-md text-headline-md text-on-surface uppercase text-[18px]">Seha Lee</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-[13px] line-clamp-2">Prodigy armed with a gunblade, excelling in close-quarters burst damage.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="relative group overflow-hidden tech-notch bg-surface-container border border-outline-variant/30 h-[420px] hover:border-primary/60 transition-all duration-500 hover:shadow-[0_0_30px_rgba(108,40,251,0.15)]">
+          <img alt="Agent Yuri" class="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+            src="https://lh3.googleusercontent.com/aida/ADBb0uinJH7DKJ5TYooB18_c7Wy_mZfdVVjYbuY1XelRegScd9LG4MDRuAUwoJiSZ5b4wjCfTZTIqw-F1elN--82d1IVRXK0bKSGr-7l5XCEn6ho9ALtpT69hxtOreyVxA2Tmftwq17_7t5b7HvrwFAPQqQx7RRmgy6Knqk2HnJ4PQOQDbXVZgmhKGPCXkad9dkQH74fm_B-FSZBEVF4c6UQIqrZsXGVB2vwggLqBj2rxcbuVh6BVEWMImFQBGU"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black via-void-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-5 w-full">
+            <div class="font-label-caps text-label-caps text-primary mb-1 text-[10px]">RANGER CLASS</div>
+            <h3 class="font-headline-md text-headline-md text-on-surface uppercase text-[18px]">Yuri Seo</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-[13px] line-clamp-2">Fusing martial arts with phase-powered firearms for unmatched agility.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="relative group overflow-hidden tech-notch bg-surface-container border border-outline-variant/30 h-[420px] hover:border-signal-yellow/60 transition-all duration-500 hover:shadow-[0_0_30px_rgba(249,195,6,0.1)]">
+          <img alt="Agent Tina" class="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+            src="https://lh3.googleusercontent.com/aida/ADBb0uimq4uO0DaQfvEw-W4giwr6GOQcNWUaY-HXrlnHRwQJ5omn4ErR-BQQPTC3QzUaCHNLY7JGQ66XFned-3ildpxXJyEQ_mYy-HtxEg3NMt3N4Gq-dE6M9F_ece62PKxQLKWKtK3lzyD18O4qEVRidO0MqPz6N5Mlvq_VKbX3tjW-5axwcxZUOWBt9Tl2hJaoGeEWqbySwt_HdIHGOh0g5Lk1pAiJJiBqsTAo4HqB1NPR-UysZ7sHJ6qLIQ"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black via-void-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-5 w-full">
+            <div class="font-label-caps text-label-caps text-signal-yellow mb-1 text-[10px]">FIGHTER CLASS</div>
+            <h3 class="font-headline-md text-headline-md text-on-surface uppercase text-[18px]">J</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-[13px] line-clamp-2">Heavy-hitting tank who charges the frontlines with overwhelming force.</p>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="relative group overflow-hidden tech-notch bg-surface-container border border-outline-variant/30 h-[420px] hover:border-critical-pink/60 transition-all duration-500 hover:shadow-[0_0_30px_rgba(255,0,122,0.1)]">
+          <img alt="Agent Luna" class="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+            src="https://lh3.googleusercontent.com/aida/ADBb0ug7z1C8UJCJbGoxyxBMFHqfU3QmrlKNpFbXlcHtENCCsDIZG_Ejy4xva47f5_DNBvqozBG5CCJ26vByHogidhGROpnUFxGY9h4ybt9tmL7_yXDQwRNgiMP-u_i-M4TyuXXasBJVnGgjrndL_jAkeYj0gxIicnoiI5I9AjBy809n1wb2ZvVC7B2CEKgtz1eWWmEVSqVNbXEES4vYM3d2DHCjtGbqMiT2qPZMnoK50Skb5VRpG3DpLZ5_zws"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black via-void-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-5 w-full">
+            <div class="font-label-caps text-label-caps text-critical-pink mb-1 text-[10px]">CASTER CLASS</div>
+            <h3 class="font-headline-md text-headline-md text-on-surface uppercase text-[18px]">Sylvi</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-[13px] line-clamp-2">Phase energy caster delivering devastating area-of-effect devastation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Preview -->
+  <section class="py-20 px-5 md:px-12 bg-background border-t border-outline-variant/20">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex justify-between items-end mb-12">
+        <div>
+          <div class="w-12 h-1 bg-primary shadow-[0_0_10px_rgba(108,40,251,0.8)] mb-4"></div>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">Command Center</h2>
+        </div>
+        <button onclick="navigate('news')" class="font-label-caps text-label-caps text-tertiary hover:text-on-surface transition-colors uppercase flex items-center gap-2">
+          View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- News 1 -->
+        <div class="group cursor-pointer" onclick="navigate('news')">
+          <div class="bg-surface-container-high tech-notch border border-outline-variant/30 overflow-hidden hover:border-primary transition-colors duration-300 h-full flex flex-col">
+            <div class="h-44 bg-surface-dim relative overflow-hidden flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-primary-container/30 to-void-black"></div>
+              <span class="material-symbols-outlined text-[60px] text-primary/30 relative z-10">shield</span>
+              <div class="absolute top-3 left-3 z-20 bg-primary-container text-on-primary-container font-label-caps text-[10px] px-2 py-1 uppercase">Update</div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-2 group-hover:text-primary transition-colors">Phase 2.5: The Nightmare Operation</h3>
+                <p class="font-body-md text-[13px] text-on-surface-variant line-clamp-2">New raid dungeons, elevated level caps, and exclusive gear arrive in this massive content drop.</p>
+              </div>
+              <div class="font-label-data text-[11px] text-outline mt-4 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">calendar_today</span> MAY 27, 2026
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- News 2 -->
+        <div class="group cursor-pointer" onclick="navigate('news')">
+          <div class="bg-surface-container-high tech-notch border border-outline-variant/30 overflow-hidden hover:border-tertiary transition-colors duration-300 h-full flex flex-col">
+            <div class="h-44 bg-surface-dim relative overflow-hidden flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-tertiary/20 to-void-black"></div>
+              <span class="material-symbols-outlined text-[60px] text-tertiary/30 relative z-10">celebration</span>
+              <div class="absolute top-3 left-3 z-20 bg-tertiary-container text-on-tertiary-container font-label-caps text-[10px] px-2 py-1 uppercase">Event</div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-2 group-hover:text-tertiary transition-colors">Autumn Check-In Rewards</h3>
+                <p class="font-body-md text-[13px] text-on-surface-variant line-clamp-2">Log in daily to secure exclusive costumes, enhancement materials, and rare phase tokens.</p>
+              </div>
+              <div class="font-label-data text-[11px] text-outline mt-4 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">calendar_today</span> MAY 15, 2026
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- News 3 -->
+        <div class="group cursor-pointer" onclick="navigate('news')">
+          <div class="bg-surface-container-high tech-notch border border-outline-variant/30 overflow-hidden hover:border-signal-yellow transition-colors duration-300 h-full flex flex-col">
+            <div class="h-44 bg-surface-dim relative overflow-hidden flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-signal-yellow/15 to-void-black"></div>
+              <span class="material-symbols-outlined text-[60px] text-signal-yellow/30 relative z-10">build</span>
+              <div class="absolute top-3 left-3 z-20 bg-secondary-container text-on-secondary-container font-label-caps text-[10px] px-2 py-1 uppercase">Notice</div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-2 group-hover:text-signal-yellow transition-colors">Server Maintenance & Patch Notes</h3>
+                <p class="font-body-md text-[13px] text-on-surface-variant line-clamp-2">Scheduled maintenance for server stability and bug fixes. Read the full balance changes.</p>
+              </div>
+              <div class="font-label-data text-[11px] text-outline mt-4 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]">calendar_today</span> MAY 14, 2026
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 px-5 md:px-12 bg-surface-container-lowest border-t border-outline-variant/20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-container/10 via-transparent to-tertiary/5"></div>
+    <div class="max-w-[1440px] mx-auto text-center relative z-10">
+      <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight mb-4">Ready to Join the Union?</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-xl mx-auto">Create your agent profile and enter the battle for New Seoul. Free to play, forever.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <button onclick="navigate('signup')" class="font-label-caps text-label-caps shimmer-bg text-void-black uppercase px-8 py-4 font-bold tech-notch glow-box hover:scale-105 transition-transform">Create Account</button>
+        <button onclick="navigate('download')" class="font-label-caps text-label-caps text-primary border border-primary/40 uppercase px-8 py-4 hover:bg-primary/10 transition-colors">Download Client</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-void-black py-10 px-5 md:px-12 border-t border-outline-variant/20">
+    <div class="max-w-[1440px] mx-auto flex flex-col items-center gap-5 text-center">
+      <div class="font-display-xl text-headline-md text-on-surface-variant opacity-40 uppercase tracking-tighter italic">CLOSERS</div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-tertiary transition-colors uppercase text-[10px] cursor-pointer">Privacy Policy</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-tertiary transition-colors uppercase text-[10px] cursor-pointer">Terms of Service</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-tertiary transition-colors uppercase text-[10px] cursor-pointer">Support</a>
+        <a onclick="navigate('contact')" class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-tertiary transition-colors uppercase text-[10px] cursor-pointer">Contact</a>
+      </div>
+      <div class="font-body-md text-[11px] text-on-surface-variant/30">© 2026 NADDIC GAMES. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: SIGN IN
+════════════════════════════════════════ -->
+<div id="page-signin" class="page pt-[72px] min-h-screen tech-grid-bg">
+  <div class="min-h-[calc(100vh-72px)] flex items-stretch">
+    <!-- Left panel: Form -->
+    <div class="flex-1 flex items-center justify-center px-5 py-16 md:px-12 lg:px-20">
+      <div class="w-full max-w-md">
+        <!-- Header -->
+        <div class="mb-10">
+          <div class="font-label-caps text-label-caps text-tertiary mb-2 flex items-center gap-2">
+            <span class="w-8 h-px bg-tertiary inline-block"></span>AGENT AUTHENTICATION
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight mb-2">Sign In</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Access the Union command network.</p>
+        </div>
+
+        <!-- Form -->
+        <div class="flex flex-col gap-7">
+          <div>
+            <label class="font-label-caps text-label-caps text-secondary uppercase text-[10px] block mb-2">Agent ID / Email</label>
+            <input class="input-field" type="email" placeholder="commander@union.gov"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-label-caps text-secondary uppercase text-[10px] block mb-2">Access Code</label>
+            <input class="input-field" type="password" placeholder="••••••••••••"/>
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 bg-void-black border-outline-variant rounded-sm text-primary focus:ring-primary/50"/>
+              <span class="font-label-data text-label-data text-on-surface-variant text-[12px]">Remember device</span>
+            </label>
+            <a class="font-label-caps text-label-caps text-primary/70 hover:text-primary transition-colors text-[10px] uppercase cursor-pointer">Forgot Code?</a>
+          </div>
+          <button class="font-label-caps text-label-caps shimmer-bg text-void-black uppercase px-8 py-4 font-bold tech-notch glow-box hover:scale-[1.02] transition-transform w-full tracking-widest">
+            Initialize Connection
+          </button>
+          <div class="text-center">
+            <span class="font-body-md text-[13px] text-on-surface-variant">New agent? </span>
+            <button onclick="navigate('signup')" class="font-label-caps text-label-caps text-tertiary hover:underline text-[13px] uppercase">Register Here</button>
+          </div>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-4">
+            <div class="flex-1 h-px bg-outline-variant/30"></div>
+            <span class="font-label-caps text-label-caps text-on-surface-variant/40 text-[10px]">OR</span>
+            <div class="flex-1 h-px bg-outline-variant/30"></div>
+          </div>
+
+          <!-- Social logins -->
+          <div class="grid grid-cols-2 gap-3">
+            <button class="flex items-center justify-center gap-2 border border-outline-variant/50 hover:border-primary/40 py-3 transition-colors group">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">account_circle</span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-primary transition-colors text-[10px] uppercase">Google</span>
+            </button>
+            <button class="flex items-center justify-center gap-2 border border-outline-variant/50 hover:border-primary/40 py-3 transition-colors group">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">people</span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-primary transition-colors text-[10px] uppercase">Discord</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel: Visual (hidden on mobile) -->
+    <div class="hidden lg:flex flex-1 relative overflow-hidden max-w-[500px]">
+      <img alt="Agent Seha" class="absolute inset-0 w-full h-full object-cover object-top opacity-80"
+        src="https://static.wikia.nocookie.net/closers/images/d/dc/Mirae.png/revision/latest/scale-to-width-down/1000?cb=20230514154548"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+      <div class="absolute bottom-8 left-8 right-8">
+        <div class="font-label-caps text-label-caps text-tertiary mb-1 text-[10px]">REAPER CLASS</div>
+        <div class="font-headline-md text-headline-md text-on-surface uppercase">Mirae</div>
+        <div class="mt-3">
+          <div class="font-label-caps text-label-caps text-on-surface-variant/60 text-[10px] mb-1">PHASE POWER</div>
+          <div class="w-full h-1 bg-surface-container">
+            <div class="h-full bg-tertiary shadow-[0_0_8px_rgba(0,219,233,0.8)]" style="width:85%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: SIGN UP
+════════════════════════════════════════ -->
+<div id="page-signup" class="page pt-[72px] min-h-screen tech-grid-bg">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-12 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <!-- Form -->
+      <div>
+        <div class="mb-8">
+          <div class="font-label-caps text-label-caps text-tertiary mb-2 flex items-center gap-2">
+            <span class="w-8 h-px bg-tertiary inline-block"></span>NEW RECRUIT
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight mb-2">Agent Registration</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Join the Union. Defend New Seoul.</p>
+        </div>
+
+        <!-- Step indicator -->
+        <div class="flex items-center gap-0 mb-10">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-data text-[12px] font-bold">1</div>
+            <span class="font-label-caps text-label-caps text-primary text-[10px] uppercase hidden sm:inline">Credentials</span>
+          </div>
+          <div class="flex-1 h-px bg-outline-variant/30 mx-3 max-w-[40px]"></div>
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-data text-[12px]">2</div>
+            <span class="font-label-caps text-label-caps text-on-surface-variant/40 text-[10px] uppercase hidden sm:inline">Profile</span>
+          </div>
+          <div class="flex-1 h-px bg-outline-variant/30 mx-3 max-w-[40px]"></div>
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-data text-[12px]">3</div>
+            <span class="font-label-caps text-label-caps text-on-surface-variant/40 text-[10px] uppercase hidden sm:inline">Confirm</span>
+          </div>
+        </div>
+
+        <!-- Fields -->
+        <div class="flex flex-col gap-6">
+          <div>
+            <label class="font-label-caps text-label-caps text-secondary uppercase text-[10px] block mb-2">Agent ID / Email</label>
+            <input class="input-field" type="email" placeholder="commander@union.gov"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-label-caps text-secondary uppercase text-[10px] block mb-2">Agent Handle / Username</label>
+            <input class="input-field" type="text" placeholder="PhaseStriker99"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-label-caps text-secondary uppercase text-[10px] block mb-2">Access Code / Password</label>
+            <input class="input-field" type="password" placeholder="••••••••••••"/>
+          </div>
+          <div>
+            <label class="font-label-caps text-label-caps text-secondary uppercase text-[10px] block mb-2">Confirm Access Code</label>
+            <input class="input-field" type="password" placeholder="••••••••••••"/>
+          </div>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 mt-0.5 bg-void-black border-outline-variant rounded-sm text-tertiary focus:ring-tertiary/50 flex-shrink-0"/>
+            <span class="font-body-md text-[13px] text-on-surface-variant">I accept the <a class="text-tertiary hover:underline cursor-pointer">Union Terms of Service</a> and <a class="text-tertiary hover:underline cursor-pointer">Privacy Directive</a>.</span>
+          </label>
+          <button class="font-label-caps text-label-caps shimmer-bg text-void-black uppercase px-8 py-4 font-bold tech-notch glow-box hover:scale-[1.02] transition-transform tracking-widest">
+            Initialize Connection <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+          </button>
+          <div class="text-center">
+            <span class="font-body-md text-[13px] text-on-surface-variant">Already an agent? </span>
+            <button onclick="navigate('signin')" class="font-label-caps text-label-caps text-tertiary hover:underline text-[13px] uppercase">Sign In</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Character showcase -->
+      <div class="hidden lg:block">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="relative overflow-hidden tech-notch h-[280px] group border border-outline-variant/30 hover:border-tertiary/50 transition-colors">
+            <img alt="Jay" class="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+              src="https://image.closersonline.com/public/upload/files/magin_intro_img02_08-c9bb.png?w=2048&q=85&?fm=webp"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-void-black to-transparent"></div>
+            <div class="absolute bottom-3 left-3">
+              <div class="font-label-caps text-label-caps text-tertiary text-[9px]">ROGUE</div>
+              <div class="font-headline-md text-on-surface uppercase text-[14px]">Harpy</div>
+            </div>
+          </div>
+          <div class="relative overflow-hidden tech-notch h-[280px] group border border-outline-variant/30 hover:border-primary/50 transition-colors">
+            <img alt="Sylvi" class="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+              src="https://image.closersonline.com/public/upload/files/%EC%88%98%EC%A0%95%EB%90%A8_%EA%B2%B0%EC%A0%84%EA%B8%B0%EC%BB%B7%EC%9D%B8(%EC%88%98%EC%8A%B5)_%EC%9C%A4%EB%A6%AC%EC%95%84-773c.png?w=2048&q=85&?fm=webp"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-void-black to-transparent"></div>
+            <div class="absolute bottom-3 left-3">
+              <div class="font-label-caps text-label-caps text-primary text-[9px]">IDOL</div>
+              <div class="font-headline-md text-on-surface uppercase text-[14px]">Yoon Ria</div>
+            </div>
+          </div>
+          <div class="col-span-2 relative overflow-hidden tech-notch h-[220px] group border border-outline-variant/30 hover:border-signal-yellow/50 transition-colors">
+            <img alt="Levia" class="absolute inset-0 w-full h-full object-cover object-top opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
+              src="https://image.closersonline.com/public/upload/files/Recommendsystem-1487.jpg"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-void-black via-void-black/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <div class="font-headline-md text-on-surface uppercase text-[16px]">Choose Your Agent</div>
+              <p class="font-body-md text-[12px] text-on-surface-variant mt-1">22 unique Closers to master</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: CONTACT
+════════════════════════════════════════ -->
+<div id="page-contact" class="page pt-[72px] min-h-screen tech-grid-bg">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-12 py-16">
+    <!-- Header -->
+    <div class="mb-12">
+      <div class="font-label-caps text-label-caps text-signal-yellow mb-3 flex items-center gap-2">
+        <span class="w-8 h-px bg-signal-yellow inline-block"></span>SECURE CHANNEL
+      </div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight mb-3">Contact <span class="text-primary">The Union</span></h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Transmit your query to our support operatives. All channels monitored 24/7.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Support categories -->
+      <div class="flex flex-col gap-4">
+        <h2 class="font-label-caps text-label-caps text-tertiary uppercase border-b border-tertiary/30 pb-2">Support Channels</h2>
+        <div class="flex flex-col gap-3">
+          <div class="bg-surface-container p-4 border border-outline-variant/30 hover:border-primary/40 transition-colors group cursor-pointer">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="material-symbols-outlined text-[20px] text-primary">computer</span>
+              <h3 class="font-headline-md text-[15px] text-on-surface">Technical Support</h3>
+            </div>
+            <p class="font-label-data text-[11px] text-on-surface-variant/60">Client errors, crashes, lag issues.</p>
+          </div>
+          <div class="bg-surface-container p-4 border border-outline-variant/30 hover:border-tertiary/40 transition-colors group cursor-pointer">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="material-symbols-outlined text-[20px] text-tertiary">lock_open</span>
+              <h3 class="font-headline-md text-[15px] text-on-surface">Account Recovery</h3>
+            </div>
+            <p class="font-label-data text-[11px] text-on-surface-variant/60">Lost access, security alerts.</p>
+          </div>
+          <div class="bg-surface-container p-4 border border-outline-variant/30 hover:border-signal-yellow/40 transition-colors group cursor-pointer">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="material-symbols-outlined text-[20px] text-signal-yellow">payments</span>
+              <h3 class="font-headline-md text-[15px] text-on-surface">Billing & EMP</h3>
+            </div>
+            <p class="font-label-data text-[11px] text-on-surface-variant/60">Purchase issues, currency.</p>
+          </div>
+          <div class="bg-surface-container p-4 border border-outline-variant/30 hover:border-critical-pink/40 transition-colors group cursor-pointer">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="material-symbols-outlined text-[20px] text-critical-pink">report</span>
+              <h3 class="font-headline-md text-[15px] text-on-surface">Report Violation</h3>
+            </div>
+            <p class="font-label-data text-[11px] text-on-surface-variant/60">TOS breaches, exploits.</p>
+          </div>
+        </div>
+
+        <!-- Info block -->
+        <div class="mt-4 bg-surface-container border border-tertiary/20 p-4">
+          <div class="font-label-caps text-label-caps text-tertiary text-[10px] mb-3">RESPONSE TIMES</div>
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <span class="font-label-data text-[12px] text-on-surface-variant">Critical Issues</span>
+              <span class="font-label-data text-[12px] text-signal-yellow">&lt; 2 hrs</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-label-data text-[12px] text-on-surface-variant">Account Issues</span>
+              <span class="font-label-data text-[12px] text-primary">&lt; 12 hrs</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-label-data text-[12px] text-on-surface-variant">General Support</span>
+              <span class="font-label-data text-[12px] text-secondary">&lt; 24 hrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="lg:col-span-2 bg-surface-container border border-outline-variant/30 p-6 md:p-8">
+        <div class="flex items-center gap-2 mb-6 border-b border-outline-variant/20 pb-4">
+          <span class="w-2 h-2 rounded-full bg-tertiary" style="animation:pulseGlow 1.5s infinite;"></span>
+          <span class="font-label-data text-label-data text-tertiary text-[11px] uppercase tracking-widest">Uplink Terminal v4.2 — Active</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label class="font-label-data text-label-data text-primary/80 block mb-2 text-[11px] uppercase">Agent Name</label>
+            <input class="input-field" type="text" placeholder="Your registered identifier"/>
+          </div>
+          <div>
+            <label class="font-label-data text-label-data text-primary/80 block mb-2 text-[11px] uppercase">Comm-Link / Email</label>
+            <input class="input-field" type="email" placeholder="sys.admin@union.gov"/>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label class="font-label-data text-label-data text-primary/80 block mb-2 text-[11px] uppercase">Subject Category</label>
+          <select class="input-box">
+            <option value="">Select category...</option>
+            <option>Technical Support</option>
+            <option>Account Recovery</option>
+            <option>Billing & EMP</option>
+            <option>Report Violation</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="mb-6">
+          <label class="font-label-data text-label-data text-primary/80 block mb-2 text-[11px] uppercase flex justify-between">
+            Message <span class="text-on-surface-variant/40 normal-case">Max 1000 chars</span>
+          </label>
+          <textarea class="input-box resize-y min-h-[140px]" placeholder="> Input query..."></textarea>
+        </div>
+        <div class="mb-6">
+          <label class="font-label-data text-label-data text-primary/80 block mb-2 text-[11px] uppercase">Attachment (optional)</label>
+          <div class="border border-dashed border-outline-variant/50 hover:border-primary/40 transition-colors p-6 text-center cursor-pointer">
+            <span class="material-symbols-outlined text-[32px] text-on-surface-variant/30 block mb-2">upload_file</span>
+            <span class="font-label-data text-[11px] text-on-surface-variant/50">Drop files here or click to browse</span>
+          </div>
+        </div>
+        <button class="font-label-caps text-label-caps shimmer-bg text-void-black uppercase px-8 py-4 font-bold tech-notch glow-box hover:scale-[1.02] transition-transform tracking-widest w-full">
+          Transmit Message <span class="material-symbols-outlined text-[16px] ml-1">send</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: ABOUT US
+════════════════════════════════════════ -->
+<div id="page-about" class="page pt-[72px]">
+  <!-- Hero -->
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden border-b border-outline-variant/20">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-container/20 via-void-black to-tertiary/10"></div>
+    <div class="absolute inset-0 opacity-5" style="background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(206,189,255,0.1) 20px, rgba(206,189,255,0.1) 21px);"></div>
+    <div class="relative z-10 px-5 md:px-12 py-20 max-w-[1440px] mx-auto w-full">
+      <div class="font-label-caps text-label-caps text-tertiary mb-4 flex items-center gap-2">
+        <span class="w-8 h-px bg-tertiary inline-block"></span>UNION DOSSIER
+      </div>
+      <h1 class="font-display-xl text-display-xl text-on-surface uppercase tracking-tighter mb-4 leading-[1.05]">
+        About <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary">Closers</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">The story of a world torn apart by dimensional rifts, and the elite agents who fight to save it.</p>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="py-20 px-5 md:px-12 bg-background">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+        <div>
+          <div class="flex items-center gap-4 mb-6"><div class="w-12 h-1 bg-primary shadow-[0_0_10px_rgba(108,40,251,0.8)]"></div><h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">The Dimensional War</h2></div>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-4">A conflict that ravaged the earth, ending only when the First Generation Closers sealed the dimensional gates. What seemed like salvation was merely a pause in a much larger conflict.</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6">Ten years later, new rifts are opening across New Seoul. The Union has assembled a new generation of Closers — individuals with the rare ability to wield Phase Power — to hold the line once more.</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-surface-container p-4 border border-outline-variant/30">
+              <div class="font-headline-lg text-headline-lg text-primary">10+</div>
+              <div class="font-label-caps text-label-caps text-on-surface-variant/60 text-[10px] uppercase">Years of Service</div>
+            </div>
+            <div class="bg-surface-container p-4 border border-outline-variant/30">
+              <div class="font-headline-lg text-headline-lg text-tertiary">50M+</div>
+              <div class="font-label-caps text-label-caps text-on-surface-variant/60 text-[10px] uppercase">Registered Agents</div>
+            </div>
+          </div>
+        </div>
+        <div class="relative overflow-hidden tech-notch h-[400px]">
+          <img alt="New Seoul" class="w-full h-full object-cover opacity-70"
+            src="https://lh3.googleusercontent.com/aida/ADBb0ugfOWZY_e-Mx-HzBtzDmLEfj5wjGToZEKzo5CfnFUBAsUS9ImkYg06sITWZeq5FNdkDZHhR2Ga2EIcgilQVLXMqVbyTCscElZ_ab8wvUc6iK3b5gOMHoDtd1AxTCmO4IwDa2v9ovOx6rqGSWhYpgOljQgLsYXcR-PAg4SdgR8vvXpz6q549tFsSe-9DT9Tc-Rhe9cBe50l1aKHappnPRQDay6XT6qI7TUG9mUGW8ENCs0BBiHCXqrAnQIw"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+        </div>
+      </div>
+
+      <!-- Team/Values -->
+      <div class="mb-20">
+        <div class="flex items-center gap-4 mb-10"><div class="w-12 h-1 bg-tertiary shadow-[0_0_10px_rgba(0,219,233,0.8)]"></div><h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">Union Core Values</h2></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-surface-container p-6 border border-outline-variant/30 hover:border-primary/50 transition-colors group">
+            <span class="material-symbols-outlined text-[36px] text-primary mb-4 block group-hover:scale-110 transition-transform">bolt</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Phase Power</h3>
+            <p class="font-body-md text-[13px] text-on-surface-variant">Harness the extraordinary energy locked within chosen individuals to combat dimensional threats.</p>
+          </div>
+          <div class="bg-surface-container p-6 border border-outline-variant/30 hover:border-tertiary/50 transition-colors group">
+            <span class="material-symbols-outlined text-[36px] text-tertiary mb-4 block group-hover:scale-110 transition-transform">diversity_3</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Team Synergy</h3>
+            <p class="font-body-md text-[13px] text-on-surface-variant">No agent fights alone. Closers work in squads, combining powers for devastating combinations.</p>
+          </div>
+          <div class="bg-surface-container p-6 border border-outline-variant/30 hover:border-signal-yellow/50 transition-colors group">
+            <span class="material-symbols-outlined text-[36px] text-signal-yellow mb-4 block group-hover:scale-110 transition-transform">shield</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Defend New Seoul</h3>
+            <p class="font-body-md text-[13px] text-on-surface-variant">Protect humanity's last stronghold from interdimensional invaders at all costs.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developer -->
+      <div class="bg-surface-container border border-outline-variant/30 p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="font-label-caps text-label-caps text-tertiary text-[10px] mb-2 uppercase">Developer</div>
+            <h3 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-4">Naddic Games</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4">Founded in Seoul, South Korea, Naddic Games has been crafting action-packed online experiences since 2011. Closers represents their flagship title — a labour of love developed with passion for anime, fast combat, and deep storytelling.</p>
+            <div class="flex gap-4">
+              <div class="text-center">
+                <div class="font-headline-md text-headline-md text-primary">2011</div>
+                <div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase">Founded</div>
+              </div>
+              <div class="w-px bg-outline-variant/30"></div>
+              <div class="text-center">
+                <div class="font-headline-md text-headline-md text-tertiary">200+</div>
+                <div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase">Team Members</div>
+              </div>
+              <div class="w-px bg-outline-variant/30"></div>
+              <div class="text-center">
+                <div class="font-headline-md text-headline-md text-signal-yellow">10</div>
+                <div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase">Server Regions</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3 p-3 bg-background border border-outline-variant/20">
+              <span class="material-symbols-outlined text-primary text-[20px]">language</span>
+              <div>
+                <div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase">Headquarters</div>
+                <div class="font-body-md text-[13px] text-on-surface">Seoul, South Korea</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-background border border-outline-variant/20">
+              <span class="material-symbols-outlined text-tertiary text-[20px]">public</span>
+              <div>
+                <div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase">Global Reach</div>
+                <div class="font-body-md text-[13px] text-on-surface">Asia, NA, EU, SEA</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-background border border-outline-variant/20">
+              <span class="material-symbols-outlined text-signal-yellow text-[20px]">military_tech</span>
+              <div>
+                <div class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase">Awards</div>
+                <div class="font-body-md text-[13px] text-on-surface">Best Action MMO 2024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-void-black py-10 px-5 md:px-12 border-t border-outline-variant/20">
+    <div class="max-w-[1440px] mx-auto flex flex-col items-center gap-5 text-center">
+      <div class="font-display-xl text-headline-md text-on-surface-variant opacity-40 uppercase tracking-tighter italic">CLOSERS</div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-tertiary transition-colors uppercase text-[10px] cursor-pointer">Privacy Policy</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-tertiary transition-colors uppercase text-[10px] cursor-pointer">Terms of Service</a>
+        <a onclick="navigate('contact')" class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-tertiary transition-colors uppercase text-[10px] cursor-pointer">Contact</a>
+      </div>
+      <div class="font-body-md text-[11px] text-on-surface-variant/30">© 2026 NADDIC GAMES. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: NEWS
+════════════════════════════════════════ -->
+<div id="page-news" class="page pt-[72px] tech-grid-bg min-h-screen">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-12 py-16">
+    <!-- Header -->
+    <div class="mb-12 border-l-4 border-primary pl-6">
+      <h1 class="font-display-xl text-display-xl text-on-surface uppercase tracking-tight mb-2">Latest <span class="text-primary">Intel</span></h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant">Stay updated on events, updates, and notices from Union Command.</p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="flex flex-wrap gap-2 mb-10">
+      <button class="filter-btn active font-label-caps text-label-caps uppercase px-4 py-2 text-[10px] border border-primary text-primary" data-filter="all">All</button>
+      <button class="filter-btn font-label-caps text-label-caps uppercase px-4 py-2 text-[10px] border border-outline-variant/50 text-on-surface-variant hover:border-tertiary hover:text-tertiary" data-filter="event">Events</button>
+      <button class="filter-btn font-label-caps text-label-caps uppercase px-4 py-2 text-[10px] border border-outline-variant/50 text-on-surface-variant hover:border-primary hover:text-primary" data-filter="update">Updates</button>
+      <button class="filter-btn font-label-caps text-label-caps uppercase px-4 py-2 text-[10px] border border-outline-variant/50 text-on-surface-variant hover:border-signal-yellow hover:text-signal-yellow" data-filter="notice">Notices</button>
+    </div>
+
+    <!-- Featured + sidebar -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+      <!-- Featured -->
+      <article class="lg:col-span-2 relative h-[360px] md:h-[500px] tech-notch overflow-hidden group cursor-pointer border border-outline-variant hover:border-primary transition-colors duration-300">
+        <div class="absolute inset-0">
+          <img alt="Featured News" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700"
+            src="https://image.closersonline.com/public/upload/files/Apr14_Misery-of-Nightmare-aec6-105fd.jpg?w=2048&q=85&?fm=webp"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black via-void-black/40 to-transparent"></div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full p-6 md:p-8">
+          <div class="flex gap-3 items-center mb-3">
+            <span class="bg-critical-pink px-3 py-1 font-label-caps text-label-caps text-white uppercase text-[10px]">Event</span>
+            <span class="font-label-data text-[12px] text-secondary">MAY 27, 2026</span>
+          </div>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface group-hover:text-tertiary transition-colors duration-300 mb-2">Phase 2.5: The Nightmare Operation</h2>
+          <p class="font-body-lg text-[14px] text-on-surface-variant line-clamp-2">New raid dungeons, elevated level caps, and exclusive gear arrive in this massive content drop for all agents.</p>
+        </div>
+      </article>
+
+      <!-- Sidebar news -->
+      <div class="flex flex-col gap-5">
+        <article class="relative tech-notch overflow-hidden group cursor-pointer border border-outline-variant hover:border-tertiary transition-colors h-[150px]">
+          <div class="absolute inset-0 bg-surface-container">
+            <div class="w-full h-full opacity-30 group-hover:opacity-50 transition-opacity" style="background: radial-gradient(circle at 70% 50%, rgba(0,219,233,0.3), transparent 70%);"></div>
+          </div>
+          <div class="absolute inset-0 p-5 flex flex-col justify-between">
+            <div class="flex gap-2 items-center">
+              <span class="bg-primary-container px-2 py-1 font-label-caps text-[9px] text-white uppercase">Update</span>
+              <span class="font-label-data text-[11px] text-outline">MAY 15, 2026</span>
+            </div>
+            <h3 class="font-headline-md text-[16px] text-on-surface group-hover:text-primary transition-colors">Phase Power Rebalance Patch</h3>
+          </div>
+        </article>
+        <article class="relative tech-notch overflow-hidden group cursor-pointer border border-outline-variant hover:border-signal-yellow transition-colors h-[150px]">
+          <div class="absolute inset-0 bg-surface-container">
+            <div class="w-full h-full opacity-30 group-hover:opacity-50 transition-opacity" style="background: radial-gradient(circle at 70% 50%, rgba(249,195,6,0.2), transparent 70%);"></div>
+          </div>
+          <div class="absolute inset-0 p-5 flex flex-col justify-between">
+            <div class="flex gap-2 items-center">
+              <span class="bg-signal-yellow px-2 py-1 font-label-caps text-[9px] text-void-black uppercase">Notice</span>
+              <span class="font-label-data text-[11px] text-outline">MAY 14, 2026</span>
+            </div>
+            <h3 class="font-headline-md text-[16px] text-on-surface group-hover:text-signal-yellow transition-colors">Scheduled Maintenance Log</h3>
+          </div>
+        </article>
+        <article class="relative tech-notch overflow-hidden group cursor-pointer border border-outline-variant hover:border-secondary transition-colors h-[150px]">
+          <div class="absolute inset-0 bg-surface-container">
+            <div class="w-full h-full opacity-30 group-hover:opacity-50 transition-opacity" style="background: radial-gradient(circle at 70% 50%, rgba(190,198,225,0.2), transparent 70%);"></div>
+          </div>
+          <div class="absolute inset-0 p-5 flex flex-col justify-between">
+            <div class="flex gap-2 items-center">
+              <span class="bg-secondary-container px-2 py-1 font-label-caps text-[9px] text-white uppercase">Update</span>
+              <span class="font-label-data text-[11px] text-outline">MAY 10, 2026</span>
+            </div>
+            <h3 class="font-headline-md text-[16px] text-on-surface group-hover:text-secondary transition-colors">New Season Battle Pass</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- News grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Repeat news cards -->
+      <div class="news-card group cursor-pointer" data-type="update">
+        <div class="bg-surface-container-high tech-notch border border-outline-variant/30 overflow-hidden hover:border-primary transition-colors duration-300 flex flex-col h-full">
+          <div class="h-40 bg-surface-dim relative overflow-hidden flex items-center justify-center">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/15 to-void-black"></div>
+            <span class="material-symbols-outlined text-[50px] text-primary/20">upgrade</span>
+            <div class="absolute top-3 left-3 bg-primary-container text-on-primary-container font-label-caps text-[9px] px-2 py-1 uppercase">Update</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-headline-md text-[16px] text-on-surface mb-2 group-hover:text-primary transition-colors">New Agent: Wolfgang Revealed</h3>
+            <p class="font-body-md text-[12px] text-on-surface-variant line-clamp-2 flex-1">The tactical genius joins the roster with devastating fire-and-ice combat abilities.</p>
+            <div class="font-label-data text-[11px] text-outline mt-3">MAY 5, 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="news-card group cursor-pointer" data-type="event">
+        <div class="bg-surface-container-high tech-notch border border-outline-variant/30 overflow-hidden hover:border-critical-pink transition-colors duration-300 flex flex-col h-full">
+          <div class="h-40 bg-surface-dim relative overflow-hidden flex items-center justify-center">
+            <div class="absolute inset-0 bg-gradient-to-br from-critical-pink/10 to-void-black"></div>
+            <span class="material-symbols-outlined text-[50px] text-critical-pink/20">local_fire_department</span>
+            <div class="absolute top-3 left-3 bg-critical-pink text-white font-label-caps text-[9px] px-2 py-1 uppercase">Event</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-headline-md text-[16px] text-on-surface mb-2 group-hover:text-critical-pink transition-colors">Double EXP Weekend</h3>
+            <p class="font-body-md text-[12px] text-on-surface-variant line-clamp-2 flex-1">Grind harder this weekend for double experience and drop rate boosts.</p>
+            <div class="font-label-data text-[11px] text-outline mt-3">APR 28, 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="news-card group cursor-pointer" data-type="notice">
+        <div class="bg-surface-container-high tech-notch border border-outline-variant/30 overflow-hidden hover:border-signal-yellow transition-colors duration-300 flex flex-col h-full">
+          <div class="h-40 bg-surface-dim relative overflow-hidden flex items-center justify-center">
+            <div class="absolute inset-0 bg-gradient-to-br from-signal-yellow/10 to-void-black"></div>
+            <span class="material-symbols-outlined text-[50px] text-signal-yellow/20">warning</span>
+            <div class="absolute top-3 left-3 bg-signal-yellow text-void-black font-label-caps text-[9px] px-2 py-1 uppercase">Notice</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-headline-md text-[16px] text-on-surface mb-2 group-hover:text-signal-yellow transition-colors">Anti-Cheat System Upgrade</h3>
+            <p class="font-body-md text-[12px] text-on-surface-variant line-clamp-2 flex-1">Enhanced detection systems roll out to ensure fair play for all agents.</p>
+            <div class="font-label-data text-[11px] text-outline mt-3">APR 20, 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-void-black py-10 px-5 md:px-12 border-t border-outline-variant/20 mt-12">
+    <div class="max-w-[1440px] mx-auto flex flex-col items-center gap-5 text-center">
+      <div class="font-display-xl text-headline-md text-on-surface-variant opacity-40 uppercase tracking-tighter italic">CLOSERS</div>
+      <div class="font-body-md text-[11px] text-on-surface-variant/30">© 2026 NADDIC GAMES. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: GAME DOWNLOAD
+════════════════════════════════════════ -->
+<div id="page-download" class="page pt-[72px] min-h-screen">
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-outline-variant/20">
+    <div class="absolute inset-0 bg-gradient-to-br from-void-black via-surface-container-lowest to-void-black"></div>
+    <div class="absolute inset-0 opacity-10" style="background: repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(206,189,255,0.05) 80px, rgba(206,189,255,0.05) 81px), repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(206,189,255,0.05) 80px, rgba(206,189,255,0.05) 81px);"></div>
+    <div class="relative z-10 max-w-[1440px] mx-auto px-5 md:px-12 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="font-label-caps text-label-caps text-tertiary mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px]">download</span>AGENT CLIENT v2.5.1
+          </div>
+          <h1 class="font-display-xl text-display-xl text-on-surface uppercase tracking-tighter mb-6 leading-[1.05]">Download<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary">& Play Free</span></h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">Download the Closers Online client and join millions of agents defending New Seoul. Completely free to play.</p>
+
+          <!-- System info -->
+          <div class="grid grid-cols-3 gap-3 mb-8">
+            <div class="bg-surface-container p-3 border border-outline-variant/30 text-center">
+              <div class="font-label-data text-label-data text-primary text-[15px] font-bold">24 GB</div>
+              <div class="font-label-caps text-[9px] text-on-surface-variant/60 uppercase mt-1">Download Size</div>
+            </div>
+            <div class="bg-surface-container p-3 border border-outline-variant/30 text-center">
+              <div class="font-label-data text-label-data text-tertiary text-[15px] font-bold">v2.5.1</div>
+              <div class="font-label-caps text-[9px] text-on-surface-variant/60 uppercase mt-1">Latest Version</div>
+            </div>
+            <div class="bg-surface-container p-3 border border-outline-variant/30 text-center">
+              <div class="font-label-data text-label-data text-signal-yellow text-[15px] font-bold">FREE</div>
+              <div class="font-label-caps text-[9px] text-on-surface-variant/60 uppercase mt-1">Price</div>
+            </div>
+          </div>
+
+          <!-- Download buttons -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button class="flex-1 flex items-center justify-center gap-3 shimmer-bg text-void-black font-bold tech-notch glow-box py-4 hover:scale-[1.02] transition-transform" id="dl-btn">
+              <span class="material-symbols-outlined text-[20px]">download</span>
+              <div class="text-left">
+                <div class="font-label-caps text-label-caps text-[9px] uppercase">Download for</div>
+                <div class="font-headline-md text-[16px]">Windows</div>
+              </div>
+            </button>
+            <button class="flex-1 flex items-center justify-center gap-3 border border-outline-variant/50 hover:border-primary/50 text-on-surface py-4 hover:bg-primary/5 transition-all">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant">computer</span>
+              <div class="text-left">
+                <div class="font-label-caps text-label-caps text-[9px] uppercase text-on-surface-variant">Download for</div>
+                <div class="font-headline-md text-[16px]">Steam</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Progress bar (simulated) -->
+          <div id="dl-progress" class="hidden mt-6">
+            <div class="flex justify-between mb-2">
+              <span class="font-label-caps text-[10px] text-tertiary uppercase">Downloading...</span>
+              <span class="font-label-data text-[12px] text-on-surface-variant" id="dl-pct">0%</span>
+            </div>
+            <div class="h-1.5 bg-surface-container w-full overflow-hidden">
+              <div class="h-full bg-tertiary shadow-[0_0_10px_rgba(0,219,233,0.8)] transition-all duration-300" id="dl-bar" style="width:0%"></div>
+            </div>
+            <div class="font-label-data text-[11px] text-on-surface-variant/50 mt-2">Initializing secure download...</div>
+          </div>
+        </div>
+
+        <!-- Character visual -->
+        <div class="relative h-[450px] overflow-hidden tech-notch hidden md:block">
+          <img alt="Characters" class="absolute inset-0 w-full h-full object-cover object-top opacity-80"
+            src="https://image.closersonline.com/public/upload/files/%ED%8A%B8%EB%A6%AC%EC%8A%A4%ED%92%80%EC%83%B7_%EA%B8%80%EB%A1%9C%EB%B2%8C-e7100.png?w=2048&q=85&?fm=webp"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Requirements -->
+  <section class="py-20 px-5 md:px-12 bg-surface-container-lowest border-t border-outline-variant/20">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <div class="w-12 h-1 bg-primary shadow-[0_0_10px_rgba(108,40,251,0.8)]"></div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">System Requirements</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Minimum -->
+        <div class="bg-surface-container border border-outline-variant/30 p-6">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-2 h-2 rounded-full bg-signal-yellow"></div>
+            <h3 class="font-headline-md text-headline-md text-on-surface uppercase">Minimum</h3>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">OS</span>
+              <span class="font-body-md text-[13px] text-on-surface">Windows 10 64-bit</span>
+            </div>
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">CPU</span>
+              <span class="font-body-md text-[13px] text-on-surface">Intel Core i5-2400</span>
+            </div>
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">RAM</span>
+              <span class="font-body-md text-[13px] text-on-surface">8 GB</span>
+            </div>
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">GPU</span>
+              <span class="font-body-md text-[13px] text-on-surface">NVIDIA GeForce 1050 Ti</span>
+            </div>
+            <div class="flex gap-4">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">Storage</span>
+              <span class="font-body-md text-[13px] text-on-surface">30 GB HDD</span>
+            </div>
+          </div>
+        </div>
+        <!-- Recommended -->
+        <div class="bg-surface-container border border-primary/30 p-6 shadow-[0_0_20px_rgba(108,40,251,0.1)]">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-2 h-2 rounded-full bg-primary"></div>
+            <h3 class="font-headline-md text-headline-md text-on-surface uppercase">Recommended</h3>
+            <span class="ml-auto font-label-caps text-[9px] bg-primary-container text-on-primary-container px-2 py-1 uppercase">Best Experience</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">OS</span>
+              <span class="font-body-md text-[13px] text-on-surface">Windows 11 64-bit</span>
+            </div>
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">CPU</span>
+              <span class="font-body-md text-[13px] text-on-surface">Intel Core i7-8700K</span>
+            </div>
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">RAM</span>
+              <span class="font-body-md text-[13px] text-on-surface">16 GB</span>
+            </div>
+            <div class="flex gap-4 border-b border-outline-variant/20 pb-3">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">GPU</span>
+              <span class="font-body-md text-[13px] text-on-surface">NVIDIA GeForce RTX 2060</span>
+            </div>
+            <div class="flex gap-4">
+              <span class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase w-20 flex-shrink-0">Storage</span>
+              <span class="font-body-md text-[13px] text-on-surface">50 GB SSD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick start steps -->
+      <div class="mt-12">
+        <h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-6 flex items-center gap-3">
+          <span class="w-8 h-px bg-tertiary inline-block"></span>How to Get Started
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface-container p-5 border border-outline-variant/30 relative">
+            <div class="font-label-data text-label-data text-primary/30 text-[40px] font-bold leading-none mb-3">01</div>
+            <h4 class="font-headline-md text-[15px] text-on-surface mb-1">Create Account</h4>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Register your free agent profile.</p>
+          </div>
+          <div class="bg-surface-container p-5 border border-outline-variant/30 relative">
+            <div class="font-label-data text-label-data text-tertiary/30 text-[40px] font-bold leading-none mb-3">02</div>
+            <h4 class="font-headline-md text-[15px] text-on-surface mb-1">Download Client</h4>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Get the game launcher above.</p>
+          </div>
+          <div class="bg-surface-container p-5 border border-outline-variant/30 relative">
+            <div class="font-label-data text-label-data text-signal-yellow/30 text-[40px] font-bold leading-none mb-3">03</div>
+            <h4 class="font-headline-md text-[15px] text-on-surface mb-1">Install & Patch</h4>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Run installer and let it update.</p>
+          </div>
+          <div class="bg-surface-container p-5 border border-outline-variant/30 relative">
+            <div class="font-label-data text-label-data text-critical-pink/30 text-[40px] font-bold leading-none mb-3">04</div>
+            <h4 class="font-headline-md text-[15px] text-on-surface mb-1">Enter Battle</h4>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Log in and choose your Closer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-void-black py-10 px-5 md:px-12 border-t border-outline-variant/20">
+    <div class="max-w-[1440px] mx-auto flex flex-col items-center gap-5 text-center">
+      <div class="font-display-xl text-headline-md text-on-surface-variant opacity-40 uppercase tracking-tighter italic">CLOSERS</div>
+      <div class="font-body-md text-[11px] text-on-surface-variant/30">© 2026 NADDIC GAMES. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+const pages = ['home','signin','signup','contact','about','news','download'];
+let currentPage = 'home';
+
+function navigate(page) {
+  if (!pages.includes(page)) return;
+
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  // Show target page
+  const target = document.getElementById('page-' + page);
+  if (target) { target.classList.add('active'); }
+
+  // Update nav links active state
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('text-tertiary', 'border-b-2', 'border-tertiary', 'font-bold');
+    link.classList.add('text-on-surface-variant', 'hover:text-primary');
+    if (link.getAttribute('data-page') === page) {
+      link.classList.remove('text-on-surface-variant');
+      link.classList.add('text-tertiary', 'border-b-2', 'border-tertiary', 'font-bold');
+    }
+  });
+
+  currentPage = page;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Update URL hash for bookmarking
+  history.pushState(null, '', '#' + page);
+}
+
+function toggleMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const icon = document.getElementById('hamburger-icon');
+  menu.classList.toggle('open');
+  icon.textContent = menu.classList.contains('open') ? 'close' : 'menu';
+}
+
+// Download button simulation
+document.getElementById('dl-btn').addEventListener('click', function() {
+  const progress = document.getElementById('dl-progress');
+  const bar = document.getElementById('dl-bar');
+  const pct = document.getElementById('dl-pct');
+  progress.classList.remove('hidden');
+  this.disabled = true;
+
+  let width = 0;
+  const interval = setInterval(() => {
+    width += Math.random() * 8;
+    if (width >= 100) { width = 100; clearInterval(interval); pct.textContent = 'Complete!'; }
+    else pct.textContent = Math.round(width) + '%';
+    bar.style.width = width + '%';
+  }, 200);
+});
+
+// News filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    // Update active state
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('border-primary', 'text-primary', 'border-tertiary', 'text-tertiary', 'border-signal-yellow', 'text-signal-yellow');
+      b.classList.add('border-outline-variant/50', 'text-on-surface-variant');
+    });
+    this.classList.remove('border-outline-variant/50', 'text-on-surface-variant');
+    this.classList.add('border-primary', 'text-primary');
+
+    const filter = this.getAttribute('data-filter');
+    document.querySelectorAll('.news-card').forEach(card => {
+      if (filter === 'all' || card.getAttribute('data-type') === filter) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Handle hash navigation on load
+window.addEventListener('load', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (pages.includes(hash)) navigate(hash);
+});
+
+window.addEventListener('popstate', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (pages.includes(hash)) navigate(hash);
+  else navigate('home');
+});
+</script>
+</body>
+</html>
